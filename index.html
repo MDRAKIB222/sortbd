@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SortBD — Can I Recycle This?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="logo">♻ SortBD</div>
+    <h1>Can I recycle this?</h1>
+    <p class="tagline">Snap a photo of any item and get Bangladesh-specific disposal guidance — what goes where, what the <em>vangari</em> will buy, and what must never go in the drain.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="upload-card">
+    <h2>1. Show us the item</h2>
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload a photo">
+      <p class="dz-title">Drop a photo here, or tap to choose</p>
+      <p class="dz-sub">Camera works too on mobile. Your photo never leaves your device.</p>
+      <input type="file" id="file-input" accept="image/*" hidden>
+      <img id="preview" alt="" hidden>
+    </div>
+    <div class="row">
+      <button id="analyze-btn" class="primary" disabled>Analyze photo</button>
+      <span id="analyze-status" class="status"></span>
+    </div>
+    <p class="hint">No photo handy? Try a sample item below — the full flow works offline.</p>
+    <div class="samples" id="samples"></div>
+  </section>
+
+  <section class="card" id="pick-card">
+    <h2>2. Or pick the item type</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card result" id="result-card" hidden>
+    <div class="result-head">
+      <div>
+        <h2 id="result-name"></h2>
+        <p id="result-category" class="muted"></p>
+      </div>
+      <span id="result-verdict" class="verdict"></span>
+    </div>
+    <div class="result-grid">
+      <div class="fact"><span class="fact-label">Where it goes</span><span id="result-bin"></span></div>
+      <div class="fact"><span class="fact-label">Vangari value</span><span id="result-value"></span></div>
+      <div class="fact"><span class="fact-label">Prep needed</span><span id="result-prep"></span></div>
+    </div>
+    <h3>How to dispose of it in Bangladesh</h3>
+    <ol id="result-steps"></ol>
+    <div class="warn" id="result-warn" hidden></div>
+    <p class="impact" id="result-impact"></p>
+  </section>
+
+  <section class="card">
+    <h2>Why this matters</h2>
+    <p>Dhaka generates roughly 6,500 tonnes of waste a day, and most household recyclables still end up mixed with food waste — which makes them worthless to the informal <em>vangari</em> and <em>tokai</em> recycling chain that already recovers a large share of the city's plastic, metal, and paper. Sorting at the source is the single cheapest intervention: clean, separated material gets bought, mixed material gets landfilled. SortBD turns that one decision — "can this be recycled, and where does it go?" — into a 5-second photo check, in the language of the system people actually use.</p>
+  </section>
+</main>
+
+<footer>
+  <p>SortBD — built for Arbiter Hacks V1, Theme track: Rethinking Waste. Guidance is indicative; local rules vary by city corporation and ward.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
